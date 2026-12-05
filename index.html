@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero glass text-center">
+  <div class="hero-eagle">{{ eagle(110) }}</div>
+  <h1>Predict student success before the exam</h1>
+  <p class="lead">Enter four study details. A trained Decision Tree model returns a performance category: Good, Average or Poor.</p>
+  <a class="btn btn-gloss btn-lg" href="#predict">Start a prediction</a>
+</section>
+
+<section id="predict" class="row g-4 mt-1">
+  <div class="col-lg-7">
+    <form class="glass p-4" method="post" action="{{ url_for('predict') }}">
+      <h2>Student details</h2>
+      <div class="mb-3"><label class="form-label" for="name">Student name (optional)</label>
+        <input class="form-control" id="name" name="name" maxlength="60" placeholder="e.g. Asha"></div>
+      <div class="row g-3">
+        <div class="col-sm-6"><label class="form-label" for="s">Study hours per day</label>
+          <input class="form-control" id="s" name="study_hours" type="number" step="0.5" min="0" max="16" required placeholder="0 to 16"></div>
+        <div class="col-sm-6"><label class="form-label" for="a">Attendance (%)</label>
+          <input class="form-control" id="a" name="attendance" type="number" step="1" min="0" max="100" required placeholder="0 to 100"></div>
+        <div class="col-sm-6"><label class="form-label" for="p">Previous exam marks (%)</label>
+          <input class="form-control" id="p" name="prev_marks" type="number" step="1" min="0" max="100" required placeholder="0 to 100"></div>
+        <div class="col-sm-6"><label class="form-label" for="g">Assignment completion (%)</label>
+          <input class="form-control" id="g" name="assignments" type="number" step="1" min="0" max="100" required placeholder="0 to 100"></div>
+      </div>
+      <button class="btn btn-gloss btn-lg mt-4 w-100" type="submit">Predict performance</button>
+    </form>
+  </div>
+  <div class="col-lg-5">
+    <div class="glass p-4 h-100">
+      <h2>How it works</h2>
+      <ol class="how">
+        <li><b>Validate.</b> Every value is checked against its allowed range.</li>
+        <li><b>Predict.</b> The saved Joblib model classifies the student.</li>
+        <li><b>Store.</b> Each result is saved so you can review it later in History.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="model" class="glass p-4 mt-4">
+  <h2>Model performance</h2>
+  {% if m %}
+  <div class="row g-4 align-items-center">
+    <div class="col-md-4 text-center"><div class="acc">{{ m.accuracy }}%</div><div>Test accuracy</div>
+      <small>{{ m.algorithm }} · {{ m.train_size }} train / {{ m.test_size }} test</small></div>
+    <div class="col-md-8"><div class="table-responsive"><table class="table cm text-center mb-0">
+      <caption class="text-center">Confusion matrix (rows are actual, columns are predicted)</caption>
+      <thead><tr><th></th>{% for l in m.labels %}<th>{{ l }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in m.confusion %}{% set i = loop.index0 %}<tr><th>{{ m.labels[i] }}</th>
+        {% for v in row %}<td class="{{ 'hit' if loop.index0 == i }}">{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div></div>
+  </div>
+  {% else %}<p>Run <code>python train_model.py</code> to generate the model results.</p>{% endif %}
+</section>
+{% endblock %}

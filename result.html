@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Result{% endblock %}
+{% block content %}
+<section class="glass p-4 p-md-5 text-center mx-auto" style="max-width:720px">
+  <div class="hero-eagle">{{ eagle(80) }}</div>
+  <p class="mb-1">Prediction for <b>{{ r['name'] }}</b></p>
+  <div class="verdict v-{{ r['result']|lower }}">{{ r['result'] }}</div>
+  <p>Model confidence: <b>{{ '%.0f'|format(r['confidence']) }}%</b></p>
+  <div class="table-responsive"><table class="table cm text-start my-3">
+    <tr><th>Study hours per day</th><td>{{ r['study_hours'] }}</td></tr>
+    <tr><th>Attendance</th><td>{{ r['attendance']|int }}%</td></tr>
+    <tr><th>Previous exam marks</th><td>{{ r['prev_marks']|int }}%</td></tr>
+    <tr><th>Assignment completion</th><td>{{ r['assignments']|int }}%</td></tr>
+    <tr><th>Saved on</th><td>{{ r['created'] }} UTC</td></tr>
+  </table></div>
+  <a class="btn btn-gloss" href="{{ url_for('home') }}#predict">New prediction</a>
+  <a class="btn btn-outline-light-aero" href="{{ url_for('history') }}">View history</a>
+</section>
+{% endblock %}

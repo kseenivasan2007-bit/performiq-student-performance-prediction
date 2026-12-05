@@ -1,0 +1,1 @@
+{"accuracy": 75.0, "labels": ["Good", "Average", "Poor"], "confusion": [[17, 17, 0], [8, 74, 15], [0, 20, 89]], "train_size": 960, "test_size": 240, "algorithm": "Decision Tree"}

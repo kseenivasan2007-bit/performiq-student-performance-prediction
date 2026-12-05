@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<section class="glass p-4">
+  <h2>Prediction history</h2>
+  {% if rows %}
+  <div class="table-responsive"><table class="table cm align-middle">
+    <thead><tr><th>#</th><th>Student</th><th>Study h</th><th>Attend.</th><th>Prev. marks</th><th>Assign.</th><th>Result</th><th></th></tr></thead>
+    <tbody>{% for r in rows %}<tr>
+      <td>{{ r['id'] }}</td><td>{{ r['name'] }}</td><td>{{ r['study_hours'] }}</td><td>{{ r['attendance']|int }}%</td>
+      <td>{{ r['prev_marks']|int }}%</td><td>{{ r['assignments']|int }}%</td>
+      <td><span class="pill v-{{ r['result']|lower }}">{{ r['result'] }}</span></td>
+      <td><a href="{{ url_for('result', rid=r['id']) }}">View details</a></td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p>No predictions yet. <a href="{{ url_for('home') }}#predict">Make the first one.</a></p>{% endif %}
+</section>
+{% endblock %}
